@@ -324,8 +324,7 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
 .was { margin-top: -8px; font-size: 14px; color: var(--muted); padding-left: 28px; }
 .card-body > .feat:first-child { margin-top: 0; }
 .feat { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 16px; }
-.feat li { display: flex; gap: 16px; align-items: flex-start; }
-.feat li > span:not(.ico) { margin-top: calc(24px - 8px * var(--fc)); }
+.feat li { display: flex; gap: 16px; align-items: center; }
 .feat li:nth-child(4n+2) .ico { background: var(--terra); }
 .feat li:nth-child(4n+3) .ico { background: var(--olive-d); }
 .feat li:nth-child(4n+4) .ico { background: var(--terra-d); }
@@ -466,6 +465,9 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
 
   .mnav { overflow-y: auto; }
   .mnav-cta { grid-template-columns: 1fr 1fr; }
+  html:not(.short) .mnav-list { margin-top: auto; padding-top: 0; }
+  html:not(.short) .mnav-list a { min-height: 80px; font-size: 40px; }
+  html:not(.short) .mnav-cta { margin-block: 32px auto; }
   html.short .mnav-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
 
   .hero { padding-top: 32px; }
@@ -475,6 +477,10 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   .hero h1 .pre { font-size: 24px; margin-bottom: 5.4px; }
   .hero .sub { margin-top: 24px; }
   .gallery { margin-top: 0; }
+  html:not(.short) .gal-cap { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; color: var(--olive-d); font-weight: 700; }
+  .gal-dots { display: flex; gap: 8px; }
+  .gal-dots i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .45; transition: opacity .3s; }
+  .gal-dots i.on { opacity: 1; }
   .tiles { grid-template-columns: repeat(4, 1fr); }
 
   .sec h2 { font-size: 40px; }
@@ -526,12 +532,6 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   html.short .hero { padding-top: 16px; }
   html.short .hero-in { grid-template-columns: 1fr auto; }
   html.short .gal-frame { width: max(240px, calc(var(--vh) * 100 - 112px)); }
-  /* the approach card: the heading takes the first cell, five items fill the other five */
-  .card-list:has(.card-body > p) { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .card-list .card-body:has(> p), .card-list .card-body > p + .feat { display: contents; }
-  .card-list .card-body > p { grid-column: 1; }
-  .card-list .card-body > p + .feat li:first-child { grid-column: 2; grid-row: 1 / span 2; }
-  .card-list .card-body > .feat:first-child { grid-template-columns: 1fr 1fr; gap: 24px; }
 }
 
 @media (min-width: 720px) {
@@ -544,6 +544,15 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   .btns { gap: 16px; }
   .foot-in { grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
   .foot-links { display: grid; grid-template-columns: auto auto; justify-content: end; gap: 0 32px; }
+}
+
+/* learning approach: the name on the left, the five areas on the right, like the age cards */
+@media (min-width: 720px) and (max-width: 1365px) {
+  #programs .card-list { display: grid; grid-template-columns: 5fr 6fr; column-gap: 32px; row-gap: 24px; }
+  #programs .card-list .card-body { display: contents; }
+  #programs .card-list .card-head { align-self: end; }
+  #programs .card-list .card-body > p { grid-column: 1; align-self: start; }
+  #programs .feat { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
 
 /* laptops and desktops */
@@ -588,20 +597,18 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
     height: 36%;
     background: url(/grow-care-preview/assets/img/hero-wave.svg) center / 100% 100% no-repeat;
   }
-  .gal-cap {
+  html .gallery .gal-cap {
     position: absolute;
     z-index: 2;
     right: min(var(--gut), 160px);
     bottom: 13%;
     display: grid;
     justify-items: end;
+    margin: 0;
     gap: 12px;
     color: #fff;
     font-weight: 700;
   }
-  .gal-dots { display: flex; gap: 8px; }
-  .gal-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .45); transition: background-color .3s; }
-  .gal-dots i.on { background: #fff; }
   .deco-sun { width: 88px; left: 0; top: 24px; }
 
   /* sections */
@@ -611,6 +618,7 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   .sec::after { width: 56px; bottom: 32px; }
   .sec-1::before, .sec-3::before { width: 152px; top: -1px; right: -1px; }
   .sec-1::after, .sec-3::after { width: 156px; bottom: -1px; right: -1px; }
+  .sec { scroll-margin-top: calc(40px - var(--sec)); }
   .sec h2 { font-size: var(--h2); }
   .sec-head .ico { width: 64px; height: 64px; }
   .sec-head h2 { margin-top: calc(32px - var(--h2) / 2 * var(--fc)); }
@@ -627,13 +635,7 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   .cards.n2 .card, .cards.n3 .card { padding: 24px; }
   .cards.n3 .card-body { margin-top: 24px; }
 
-  /* learning approach: five circles in a row, as in the "every child grows differently" post */
   .card-list { padding: 40px; }
-  #programs .card-list .card-body { display: grid; gap: 32px; margin-top: 24px; }
-  #programs .feat { grid-template-columns: repeat(5, 1fr); gap: 32px; margin-top: 0; }
-  #programs .feat li { display: grid; gap: 16px; align-content: start; }
-  #programs .feat .ico { width: 64px; height: 64px; }
-  #programs .feat li > span:not(.ico) { margin-top: 0; }
 
   #about .feat { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   #about .card-list .card-body { margin-top: 32px; }
@@ -645,7 +647,7 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   #enroll .sec-head, #enroll .text { grid-column: 1 / span 8; }
   #enroll .text { grid-row: 2; align-self: start; margin-top: 40px; }
   #enroll .text ~ .text, #enroll .next { grid-column: 9 / -1; }
-  #enroll .text ~ .text { grid-row: 1; align-self: center; margin-top: 0; font-size: 24px; font-weight: 700; }
+  #enroll .text ~ .text { grid-row: 1; align-self: start; margin-top: calc(32px - var(--h2) / 2 * .703); font-size: 24px; font-weight: 700; }
   #enroll .next { grid-row: 2; display: block; margin-top: 24px; }
   #enroll .btns { display: grid; grid-template-columns: 1fr; }
 
@@ -691,6 +693,12 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   #prices .cards .card { display: flex; flex-direction: column; justify-content: center; gap: 0; align-items: stretch; }
 }
 @media (min-width: 1366px) {
+  /* learning approach: five circles in a row, as in the "every child grows differently" post */
+  #programs .card-list .card-body { gap: 32px; }
+  #programs .feat { grid-template-columns: repeat(5, 1fr); gap: 32px; margin-top: 0; }
+  #programs .feat li { display: grid; gap: 16px; align-content: start; align-items: start; }
+  #programs .feat .ico { width: 64px; height: 64px; }
+
   .btns .btn { padding-inline: 32px; }
   .cards.n2 .card { padding: 32px; }
   #prices .card-body { margin-top: 32px; }
@@ -732,4 +740,18 @@ html.short .mnav-list a { min-height: 48px; font-size: 20px; }
   html.low #prices .sec-body { gap: 32px; }
   html.low #prices .next { margin-top: 32px; }
   html.low #prices .note { padding: 24px; }
+}
+
+/* forms: questions on the left, contacts and the button on the right, all in one view */
+@media (min-width: 1024px) {
+  .dlg { max-width: 960px; }
+  .dlg:has(.dlg-state[hidden]) { max-width: 560px; }
+  .dlg-state:not([hidden]) { display: grid; grid-template: auto auto 1fr auto / 1fr 1fr; column-gap: 56px; }
+  .lead { display: contents; }
+  .dlg-h, .dlg-intro, .group:first-child { grid-column: 1; }
+  .group:first-child { grid-row: 3 / span 2; align-content: start; margin-top: 32px; }
+  .group.group-contacts { grid-column: 2; grid-row: 1 / span 3; align-content: start; margin-top: 0; }
+  .form-end { grid-column: 2; grid-row: 4; }
+  .lead[data-kind="question"] .group:first-child { align-content: stretch; }
+  .lead[data-kind="question"] .group:first-child .field { grid-template-rows: auto 1fr auto; }
 }
